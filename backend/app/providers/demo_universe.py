@@ -70,7 +70,7 @@ COMPANIES: tuple[DemoCompany, ...] = (
     _c("KRTH", "Karthane Motors", D, "Automobiles", "Makes electric delivery vans and sells charging software to fleet operators.", 740, .34, .13, .018, .12, .14, .11, 9, 70, .70, 0, 0, 1.80, .48, 2.8),
     _c("HVNL", "Havenlock Resorts", D, "Hotels and Leisure", "Owns and manages coastal resorts and conference hotels.", 960, .11, .44, .003, 0, .19, .09, 15, 5, 1.60, .20, .05, 1.40, .26, 21),
     _c("PTRG", "Petrigale Energy", E, "Oil and Gas Production", "Produces natural gas and light oil from onshore fields.", 3900, .025, .39, -.002, 0, .06, .15, 10, 12, .50, .45, .30, 1.00, .28, 11),
-    _c("SLNV", "Solenvik Renewables", E, "Renewable Energy", "Develops and operates wind and solar farms under long-term supply contracts.", 540, .17, .66, .004, .02, .12, .34, 22, 8, 3.80, .15, 0, .95, .28, 24),
+    _c("SLNV", "Solenvik Renewables", E, "Renewable Energy", "Develops and operates wind and solar farms under long-term supply contracts.", 540, .17, .66, .004, .02, .12, .34, 22, 8, 3.80, .15, 0, .95, .28, 9),
     _c("ELMW", "Elmwater Utilities", U, "Electric and Water Utilities", "Provides regulated electricity and water services in four regions.", 2050, .04, .57, .001, 0, .09, .22, 28, 15, 3.10, .65, 0, .40, .11, 17),
     _c("CPRX", "Copperax Materials", M, "Metals and Mining", "Mines and refines copper and recovers metals from recycled electronics.", 2700, .055, .33, -.004, .01, .06, .11, 14, 60, .55, .40, .10, 1.25, .30, 13),
     _c("BSLT", "Basaltine Chemicals", M, "Speciality Chemicals", "Formulates coatings and adhesives for construction and transport customers.", 1540, .045, .37, .001, .03, .15, .05, 12, 75, .85, .40, .10, 1.05, .19, 18),
