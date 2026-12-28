@@ -52,6 +52,17 @@ def detect_tickers(question: str) -> list[str]:
     return [t for _, t in sorted(found)[:2]]
 
 
+def search_terms(question: str) -> str:
+    """Drop words about the document itself: 'annual report' would match every cover page."""
+    text = re.sub(
+        r"\b(?:annual|quarterly)?\s*(?:reports?|documents?|transcripts?|filings?|files?)\b|\bsays?\b|\bsummar\w+",
+        " ",
+        question,
+        flags=re.IGNORECASE,
+    )
+    return text if len(re.findall(r"[A-Za-z]{4,}", text)) >= 1 else question
+
+
 def analyse(
     db: Session,
     user_id: str,
@@ -67,14 +78,15 @@ def analyse(
     add_definitions(book, question)
 
     documents = DocumentService(db, user_id)
+    query = search_terms(question)
     if document_ids:
         for document_id in document_ids:
             documents.get(document_id)  # a clear 404 instead of a silently empty search
-        passages = documents.search(question, document_ids=document_ids)
+        passages = documents.search(query, document_ids=document_ids)
     elif tickers:
-        passages = [p for t in tickers[:2] for p in documents.search(question, ticker=t, limit=3)]
+        passages = [p for t in tickers[:2] for p in documents.search(query, ticker=t, limit=3)]
     else:
-        passages = documents.search(question)
+        passages = documents.search(query)
     for p in passages:
         book.add(
             "document",

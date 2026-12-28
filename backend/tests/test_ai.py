@@ -239,3 +239,10 @@ def test_reports(client, guest, ticker):
 def test_unmatched_question_gets_guidance(client, auth):
     a = client.post(f"{V}/ai/ask", json={"question": "hello"}, headers=auth).json()["answer"]["analysis"]
     assert a["sections"] == [] and "Name a company" in a["summary"]
+
+
+def test_question_about_a_report_finds_the_right_page(client, guest):
+    question = "What does the annual report say about supply risk?"
+    a = client.post(f"{V}/ai/ask", json={"question": question}, headers=guest).json()["answer"]["analysis"]
+    first = next(e for e in a["evidence"] if e["kind"] == "document")
+    assert first["page"] == 5 and "foundries" in first["display"]
