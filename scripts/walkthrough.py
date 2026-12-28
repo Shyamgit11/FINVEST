@@ -141,7 +141,7 @@ def main() -> int:
         box = page.get_by_role("textbox", name="Your question")
         box.fill("Explain its latest quarterly results")
         box.press("Enter")
-        expect(page.get_by_role("heading", name="Latest quarter")).to_be_visible()
+        expect(page.get_by_role("heading", name="Latest quarter", exact=True)).to_be_visible()
         box.fill("What does the annual report say about supply risk?")
         box.press("Enter")
         expect(page.get_by_role("heading", name="What the documents say")).to_be_visible()
