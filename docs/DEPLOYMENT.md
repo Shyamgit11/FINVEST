@@ -40,6 +40,17 @@ All settings and defaults are in [.env.example](../.env.example). In production 
 
 `REDIS_URL` is optional with one server process. With several, set it so that rate limits are shared.
 
+## Static demo
+
+The [online demo](https://shyamgit11.github.io/finvest/) has no server. `scripts/record_demo.py` saves the backend's answers for the simulated market, and `frontend/src/demo/server.ts` replays them in the browser. To rebuild it, from the repository root with the backend installed:
+
+```bash
+cd frontend && npm run build:demo
+cd ../backend && python ../scripts/record_demo.py --out ../frontend/dist/data
+```
+
+Then copy `frontend/dist` to the folder `finvest` of the website. For another address, change `--base` in `package.json`.
+
 ## Other hosts
 
 `backend/Dockerfile` runs anywhere that takes a container. It listens on `PORT` (default 8000) and needs `DATABASE_URL` for a PostgreSQL server with pgvector available.

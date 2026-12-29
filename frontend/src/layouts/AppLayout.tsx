@@ -13,12 +13,13 @@ import { cn } from '@/utils/cn'
 import { day } from '@/utils/format'
 import { NAVIGATION } from './navigation'
 
+const IS_DEMO = import.meta.env.MODE === 'demo'
 const COLLAPSED_KEY = 'finvest.sidebar'
 
 export function Logo({ compact }: { compact?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <img src="/favicon.svg" alt="" className="size-7" />
+      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-7" />
       <span className={cn('text-[15px] font-bold whitespace-nowrap [font-stretch:115%]', compact && 'sr-only')}>FINVEST AI</span>
     </span>
   )
@@ -102,9 +103,15 @@ export function AppLayout() {
           <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
             <DataBadge />
             <Link to="/settings" className="hidden max-w-40 truncate text-soft hover:text-ink lg:block">{user?.display_name}</Link>
-            <Tooltip content="Sign out" side="bottom"><Button variant="ghost" size="icon" aria-label="Sign out" onClick={signOut}><LogOut /></Button></Tooltip>
+            {!IS_DEMO && <Tooltip content="Sign out" side="bottom"><Button variant="ghost" size="icon" aria-label="Sign out" onClick={signOut}><LogOut /></Button></Tooltip>}
           </div>
         </header>
+        {IS_DEMO && (
+          <p className="no-print border-b border-line bg-raised px-3 py-2 text-[13px] text-soft sm:px-5 lg:px-7">
+            Online demo with recorded data. The companies and prices are simulated, the analyst answers its suggested questions, and changes are not saved.{' '}
+            <a href="https://github.com/Shyamgit11/FINVEST" className="text-link hover:underline">Run the full app</a>
+          </p>
+        )}
         <main id="main" tabIndex={-1} className="print-area mx-auto w-full max-w-[1560px] flex-1 px-3 py-5 focus:outline-none sm:px-5 lg:px-7">
           <ErrorBoundary key={pathname}>
             <Suspense fallback={<div role="status" aria-label="Loading"><Skeleton className="h-8 w-56" /><Skeleton className="mt-5 h-96 w-full" /></div>}><Outlet /></Suspense>

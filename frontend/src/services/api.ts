@@ -24,6 +24,7 @@ async function send(path: string, init: RequestInit): Promise<Response> {
   const headers = new Headers(init.headers)
   if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`)
   if (typeof init.body === 'string') headers.set('Content-Type', 'application/json')
+  if (import.meta.env.MODE === 'demo') return (await import('@/demo/server')).answer(path, init)
   try {
     return await fetch(`${BASE}${path}`, { ...init, headers, credentials: 'include' })
   } catch (error) {

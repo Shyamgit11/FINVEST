@@ -1,5 +1,7 @@
 # FINVEST AI
 
+**[Try the live demo](https://shyamgit11.github.io/finvest/)** (recorded data, read-only)
+
 Turning financial data into intelligent decisions.
 
 FINVEST AI is a research and portfolio analytics platform. It reads company accounts, tracks portfolios, measures risk, and answers questions with an AI analyst whose every figure is checked against a source before you see it.
@@ -43,7 +45,7 @@ Press `Ctrl K` anywhere and type a ticker with a code, such as `HLDN FS`, to jum
 
 ## Run it
 
-There is no hosted version yet, so you run FINVEST AI on your own computer. The `localhost` addresses below work only there, and only while the app is running.
+The [live demo](https://shyamgit11.github.io/finvest/) replays recorded answers in the browser and saves nothing. For the full app, run FINVEST AI on your own computer. The `localhost` addresses below work only there, and only while the app is running.
 
 First get the code:
 
