@@ -43,13 +43,22 @@ Press `Ctrl K` anywhere and type a ticker with a code, such as `HLDN FS`, to jum
 
 ## Run it
 
+There is no hosted version yet, so you run FINVEST AI on your own computer. The `localhost` addresses below work only there, and only while the app is running.
+
+First get the code:
+
+```bash
+git clone https://github.com/Shyamgit11/FINVEST.git
+cd FINVEST
+```
+
 ### With Docker
 
 ```bash
 docker compose up --build
 ```
 
-Open http://localhost:8080 and choose **Explore with sample data**.
+Keep that window open. Once the containers have started, go to `http://localhost:8080` and choose **Explore with sample data**.
 
 ### Without Docker
 
@@ -69,7 +78,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The interactive API reference is at http://localhost:8000/api/docs.
+Keep both terminals open, then go to `http://localhost:5173`. The interactive API reference is at `http://localhost:8000/api/docs`.
 
 ## Connect real services
 
